@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OffersJunction</title>
+<meta name="description" content="OffersJunction, an Indian gold price comparison site. Lists gold coins, bars and pendants from several online stores, ranks them by rupees per gram of 24K gold after the best offer, with filters, sorting, a gold rate box and card or table view. Prices are refreshed automatically from Amazon.in. Similar to a gold deal tracker or price comparison page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: a working comparison tool. Banner, rate box, filter panel, then ranked results as cards or a table. */
+:root{
+  --bg:#f2f5f3; --surface:#ffffff; --ink:#12201b; --muted:#566860; --line:#dbe2de;
+  --accent:#0a6b56; --accent-ink:#ffffff; --chip:#e8eeeb;
+  --gold:#8f5f0e; --gold-bg:#fbf1da;
+  --good:#0b7040; --good-bg:#e1f3e8; --warn:#8a5200; --warn-bg:#fcecd0;
+  --banner-bg:#17322a; --banner-ink:#e6f2ed;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-display:"Space Grotesk","Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1512; --surface:#16201b; --ink:#e6eee9; --muted:#9bb0a6; --line:#273730;
+    --accent:#44c4a1; --accent-ink:#05231a; --chip:#203029;
+    --gold:#e3b660; --gold-bg:#2b2412;
+    --good:#62d697; --good-bg:#12301f; --warn:#f2b85a; --warn-bg:#34280f;
+    --banner-bg:#0a2a20; --banner-ink:#d4eee3; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1512; --surface:#16201b; --ink:#e6eee9; --muted:#9bb0a6; --line:#273730;
+  --accent:#44c4a1; --accent-ink:#05231a; --chip:#203029;
+  --gold:#e3b660; --gold-bg:#2b2412;
+  --good:#62d697; --good-bg:#12301f; --warn:#f2b85a; --warn-bg:#34280f;
+  --banner-bg:#0a2a20; --banner-ink:#d4eee3; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.banner{background:var(--banner-bg);color:var(--banner-ink);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));
+  padding:10px max(16px,env(safe-area-inset-left,0px));font-size:13px}
+.banner strong{font-weight:600}
+
+header.top{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;padding:28px 0 18px}
+.brand h1{font-size:clamp(28px,5vw,40px);line-height:1.05;font-weight:700;letter-spacing:-.02em}
+.brand p{margin:8px 0 0;color:var(--muted);max-width:46ch}
+.ratebox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:min(100%,290px)}
+.ratebox label{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.ratebox .row{display:flex;align-items:center;gap:8px}
+.ratebox .sym{font-family:var(--font-display);font-size:22px;color:var(--gold);font-weight:600}
+.ratebox input{width:9ch;font:600 22px var(--font-display);color:var(--ink);background:transparent;border:0;border-bottom:2px solid var(--gold);padding:0 2px;font-variant-numeric:tabular-nums}
+.ratebox .per{color:var(--muted)}
+.ratebox small{display:block;margin-top:6px;color:var(--muted);font-size:12px}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--gold-bg);color:var(--gold)}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:14px}
+.searchrow{display:flex;flex-wrap:wrap;gap:10px}
+.searchrow>*{min-width:0}
+input[type=search],select,input[type=number].max{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+input[type=search]{flex:1 1 220px}
+select{flex:0 1 auto}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 20px}
+.group h3{font-family:var(--font-body);font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:13px;cursor:pointer;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:5px 12px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.fields{display:flex;flex-wrap:wrap;gap:8px}
+.fields label{font-size:12px;color:var(--muted);display:grid;gap:4px}
+.fields input.max{width:11ch}
+.checks{display:flex;flex-wrap:wrap;gap:6px 18px}
+.checks label{display:flex;gap:7px;align-items:center;font-size:14px;cursor:pointer}
+.checks input{accent-color:var(--accent);width:16px;height:16px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{font:inherit;font-size:13px;border:0;background:var(--bg);color:var(--ink);padding:6px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.link{font:inherit;font-size:13px;background:none;border:0;color:var(--accent);cursor:pointer;text-decoration:underline;padding:4px}
+
+.summary{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:baseline;margin:20px 0 12px}
+.summary .count{color:var(--muted);font-size:14px}
+.summary .best{font-size:14px}
+.summary .best b{font-family:var(--font-display);font-size:18px;color:var(--good);font-variant-numeric:tabular-nums}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card-top{display:flex;align-items:center;gap:8px}
+.rank{font:700 13px var(--font-display);color:var(--muted);font-variant-numeric:tabular-nums}
+.store{font-size:12px;font-weight:600;background:var(--chip);border-radius:6px;padding:2px 8px}
+.card-top .tag{margin-left:auto}
+.card h3{font-size:18px;font-weight:600}
+.spec{margin:-6px 0 0;color:var(--muted);font-size:13px}
+.price-row{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.price-row .lab{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.val{font:700 30px/1.1 var(--font-display);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.vs{font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;font-variant-numeric:tabular-nums}
+.vs.good{background:var(--good-bg);color:var(--good)}
+.vs.warn{background:var(--warn-bg);color:var(--warn)}
+dl.lines{margin:0;display:grid;gap:4px;font-size:14px;border-top:1px dashed var(--line);padding-top:10px}
+dl.lines div{display:flex;justify-content:space-between;gap:12px}
+dl.lines dt{color:var(--muted)}
+dl.lines dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+dl.lines .pay dd{font-weight:600}
+.offer-note{font-size:12px;color:var(--muted);text-align:right}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:4px}
+.checked{font-size:12px;color:var(--muted)}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:600;font-size:14px;border-radius:8px;padding:8px 14px;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}
+
+.table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);white-space:nowrap;background:var(--surface)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:32px 16px;text-align:center;color:var(--muted)}
+
+.info{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.info section{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.info h2{font-size:17px;margin-bottom:8px}
+.info p,.info li{color:var(--muted);font-size:14px;margin:0 0 8px}
+.info ul{margin:0;padding-left:18px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--chip);padding:1px 6px;border-radius:5px;font-size:13px;color:var(--ink)}
+footer{margin-top:24px;color:var(--muted);font-size:13px;display:grid;gap:8px}
+@media (prefers-reduced-motion:no-preference){.btn,.chip{transition:filter .15s,background .15s}}
+:root{--p999-bg:#d6efe3; --p999-ink:#06513c; --p995-bg:#dbe7fb; --p995-ink:#183f85; --p916-bg:#f5e1d0; --p916-ink:#74390a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--p999-bg:#14392c; --p999-ink:#7ce0b8; --p995-bg:#18305a; --p995-ink:#9dc0ff; --p916-bg:#43280f; --p916-ink:#f2b97c}}
+:root[data-theme="dark"]{--p999-bg:#14392c; --p999-ink:#7ce0b8; --p995-bg:#18305a; --p995-ink:#9dc0ff; --p916-bg:#43280f; --p916-ink:#f2b97c}
+.pur{display:inline-block;font:700 13px var(--font-display);letter-spacing:.02em;border-radius:6px;padding:2px 9px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pur.p999{background:var(--p999-bg);color:var(--p999-ink)}
+.pur.p995{background:var(--p995-bg);color:var(--p995-ink)}
+.pur.p916{background:var(--p916-bg);color:var(--p916-ink)}
+.purity-help{margin:8px 0 0;font-size:12px;color:var(--muted);max-width:34ch}
+.purity-help b{color:var(--ink)}
+.chip.pchip{font-weight:600}
+.ratebox .gstline{display:flex;flex-wrap:wrap;gap:4px 7px;align-items:center;margin:8px 0 0;font-size:13px;color:var(--ink);text-transform:none;letter-spacing:0;cursor:pointer}
+.ratebox .gstline input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.ratebox{flex:0 1 380px}
+.chip:disabled{opacity:.45;cursor:not-allowed}
+.chip .cnt{font-size:11px;opacity:.75;margin-left:2px}
+</style>
+</head>
+<body>
+
+
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>OffersJunction</h1>
+      <p>Compare gold coins, bars and pendants by what you actually pay for each gram of pure gold.</p>
+    </div>
+    <div class="ratebox">
+      <label for="rate">IBJA 24K (999) rate</label>
+      <div class="row"><span class="sym">₹</span><input id="rate" type="number" inputmode="numeric" min="1000" step="1" value="12578" readonly aria-describedby="ratehelp"><span class="per">per gram, before GST</span></div>
+      <label class="gstline"><input type="checkbox" id="gst" checked> Compare with rate plus 3% GST: <b id="gstrate"></b> per gram</label>
+      <small id="ratehelp">Loading the gold rate…</small>
+    </div>
+  </header>
+
+  <section class="panel" aria-label="Filters">
+    <div class="searchrow">
+      <input id="q" type="search" placeholder="Search coins, bars, stores" aria-label="Search listings">
+      <select id="sort" aria-label="Sort by">
+        <option value="value">Best value (₹/g at 24K)</option>
+        <option value="plow">Price: low to high</option>
+        <option value="phigh">Price: high to low</option>
+        <option value="wlow">Weight: light to heavy</option>
+        <option value="whigh">Weight: heavy to light</option>
+        <option value="disc">Biggest offer</option>
+        <option value="new">Newest</option>
+      </select>
+    </div>
+    <div class="groups">
+      <div class="group"><h3>Store</h3><div class="chips" id="stores"></div></div>
+      <div class="group"><h3>Type</h3><div class="chips" id="types"></div></div>
+      <div class="group"><h3>Purity</h3><div class="chips" id="purities"></div><p class="purity-help"><b>999</b> is 99.9% pure gold and <b>995</b> is 99.5% pure. The ranking already adjusts for the difference.</p></div>
+      <div class="group"><h3>Weight and price</h3>
+        <div class="fields">
+          <label for="weight">Weight<select id="weight"><option value="">Any</option><option value="le2">Up to 2 g</option><option value="2to5">Over 2 to 5 g</option><option value="5to10">Over 5 to 10 g</option><option value="gt10">Over 10 g</option></select></label>
+          <label for="max">Max price<input id="max" class="max" type="number" inputmode="numeric" min="0" placeholder="₹ any"></label>
+        </div>
+      </div>
+      <div class="group"><h3>Deals</h3>
+        <div class="checks">
+          <label><input type="checkbox" id="below"> Below gold rate</label>
+          <label><input type="checkbox" id="hasoffer"> Has a coupon or offer</label>
+        </div>
+      </div>
+    </div>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="View"><button type="button" id="vcards" aria-pressed="true">Cards</button><button type="button" id="vtable" aria-pressed="false">Table</button></div>
+      <button type="button" class="link" id="reset">Reset filters</button>
+    </div>
+  </section>
+
+  <div class="summary"><span class="count" id="count" aria-live="polite"></span><span class="best" id="best"></span></div>
+  <div id="results"></div>
+
+  <div class="info">
+    <section>
+      <h2>How the ranking works</h2>
+      <p>Every item is brought to the same footing: the price you pay after the best offer, divided by the grams of pure 24K gold you get.</p>
+      <p><code>₹ per gram at 24K = price you pay ÷ (weight × purity ÷ 999)</code></p>
+      <p>"vs rate" compares that figure with the IBJA 999 rate above, plus 3% GST while the box is ticked, because shop prices include GST. A negative number means you pay less than the gold rate.</p>
+    </section>
+    <section>
+      <h2>Good to know</h2>
+      <ul>
+        <li>We only show an offer when we have confirmed it on the store's own page. Offers can end at any time, so confirm the final price at checkout.</li>
+        <li>Pendants cost more per gram because of making charges.</li>
+        <li>Buy hallmarked gold and check the seller. Gold prices move through the day.</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    <div><strong>Disclosure:</strong> some links on this site are affiliate links, so OffersJunction may earn a commission on qualifying purchases at no extra cost to you. As an Amazon Associate we earn from qualifying purchases.</div>
+    <div id="updated"></div>
+    <div>Amazon prices and availability are accurate as of the date and time shown and are subject to change. The price and availability shown on Amazon at the time of purchase apply to the purchase. Prices include GST. Buttons open the store with our affiliate link.</div>
+  </footer>
+</div>
+
+<script>
+function boot(DATA, RATE){
+  var $ = function(id){ return document.getElementById(id); };
+  // A listing can carry: asin (Amazon product code, link gets the tag) or url (a ready affiliate link, e.g. from EarnKaro).
+  var STORES = ["Amazon","Flipkart","Myntra","AJIO","Shopsy"];
+  var TYPES = [["coin","Coins"],["bar","Bars"],["coinpendant","Coin pendants"],["pendant","Pendants"],["vedhani","Vedhani"]];
+  var PURITY = {999:"24K (999)",995:"24K (995)",916:"22K (916)"};
+  var TNAME = {coin:"coin",bar:"bar",pendant:"pendant"};
+  var KARAT = {999:"24K",995:"24K",916:"22K"};
+  var TLABEL = {coin:"Coin",bar:"Bar",coinpendant:"Coin pendant",pendant:"Pendant",vedhani:"Vedhani ring"};
+  var PURE = {999:"99.9%",995:"99.5%",916:"91.6%"};
+
+  function inr(n){ return "₹" + Math.round(n).toLocaleString("en-IN"); }
+  function g(n){ return (Math.round(n*10)/10) + " g"; }
+
+  var IST = {timeZone:"Asia/Kolkata"};
+  function fmtTime(iso, withTime){
+    var d = new Date(iso); if(isNaN(d)) return "";
+    var day = d.toLocaleDateString("en-IN", Object.assign({day:"numeric",month:"short"}, IST));
+    if(!withTime) return day;
+    return day + ", " + d.toLocaleTimeString("en-IN", Object.assign({hour:"numeric",minute:"2-digit",hour12:true}, IST)).toLowerCase();
+  }
+  var NOW = Date.now();
+  var ITEMS = DATA.items.map(function(r,i){
+    var pure = r.weight_g*r.purity/999;
+    var off = r.offer && r.offer.amount>0 ? r.offer.amount : 0;
+    var pay = r.price - off;
+    var ageH = (NOW - new Date(r.checked_at).getTime())/3600000;
+    var manual = r.store !== "Amazon";
+    return {id:i, asin:r.asin, url:r.url, store:r.store, type:r.type, w:r.weight_g, f:r.purity, price:r.price, off:off,
+      offerText: off ? "−" + inr(off) : "None listed", offerLabel: off ? (r.offer.text||"") : "", pay:pay, perG:pay/pure,
+      discPct: off ? off/r.price*100 : 0, checked: fmtTime(r.checked_at, !manual), stale: ageH > 24, newness:i,
+      name:r.name + ", " + g(r.weight_g), seller:r.seller || "",
+      stock:r.in_stock ? "In stock" : "Check delivery date"};
+  });
+  ITEMS.slice().sort(function(a,b){return a.perG-b.perG;}).forEach(function(it,i){ it.rank = i+1; });
+
+  var AMAZON_TAG_NOTE = "";
+  var STORES = ["Amazon","Flipkart","Myntra","AJIO","Shopsy"];
+  var TYPES = [["coin","Coins"],["bar","Bars"],["coinpendant","Coin pendants"],["pendant","Pendants"],["vedhani","Vedhani"]];
+  var PURITY = {999:"24K (999)",995:"24K (995)",916:"22K (916)"};
+  var TNAME = {coin:"coin",bar:"bar",pendant:"pendant"};
+  var KARAT = {999:"24K",995:"24K",916:"22K"};
+  var TLABEL = {coin:"Coin",bar:"Bar",coinpendant:"Coin pendant",pendant:"Pendant",vedhani:"Vedhani ring"};
+  var PURE = {999:"99.9%",995:"99.5%",916:"91.6%"};
+
+  $("rate").value = RATE.ibja_999_per_gram;
+  $("ratehelp").innerHTML = '<span class="tag">Source: ' + RATE.source + '</span> ' + RATE.as_of + '. IBJA publishes twice each weekday, not on weekends or holidays. Shop prices include GST, so the comparison adds it.';
+  $("updated").textContent = "Prices updated " + fmtTime(DATA.generated_at, true) + " IST. Other-store prices were checked by hand on the date shown on each listing.";
+
+  var state = {q:"",stores:{},types:{},purities:{},weight:"",max:"",below:false,hasoffer:false,sort:"value",view:"cards"};
+
+  function chips(el, list, key){
+    el.innerHTML = list.map(function(x){
+      var v = Array.isArray(x) ? x[0] : x, l = Array.isArray(x) ? x[1] : x;
+      return '<button type="button" class="chip" data-key="'+key+'" data-v="'+v+'" aria-pressed="false">'+l+'</button>';
+    }).join("");
+  }
+  chips($("stores"), STORES, "stores");
+  chips($("types"), TYPES, "types");
+  chips($("purities"), [["999","999 · 24K"],["995","995 · 24K"],["916","916 · 22K"]], "purities");
+  (function(){
+    var field = {stores:"store", types:"type", purities:"f"};
+    Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(b){
+      var k = b.getAttribute("data-key"), v = b.getAttribute("data-v");
+      var n = ITEMS.filter(function(it){ return String(it[field[k]])===v; }).length;
+      b.innerHTML = b.textContent + ' <span class="cnt">' + n + '</span>';
+      if(!n){ b.disabled = true; b.title = "No listings yet"; }
+    });
+  })();
+
+  function rate(){ var r = RATE.ibja_999_per_gram; return $("gst").checked ? r*1.03 : r; }
+  function vsRate(it){ return (it.perG/rate()-1)*100; }
+  function pct(n){ return (n>0?"+":n<0?"−":"") + Math.abs(n).toFixed(1) + "%"; }
+  function linkAttrs(it){
+    var href = "";
+    if(it.url){ href = it.url; }
+    if(href){ return 'href="' + encodeURI(href) + '" target="_blank" rel="sponsored nofollow noopener"'; }
+    return 'href="#" data-affiliate="pending" title="Your affiliate link will go here"';
+  }
+  function ago(m){ if(typeof m==="string") return m; return m < 60 ? m + " min ago" : Math.round(m/60) + " h ago"; }
+
+  function wOk(w){
+    switch(state.weight){
+      case "le2": return w<=2;
+      case "2to5": return w>2 && w<=5;
+      case "5to10": return w>5 && w<=10;
+      case "gt10": return w>10;
+      default: return true;
+    }
+  }
+  function any(o){ for(var k in o){ if(o[k]) return true; } return false; }
+
+  function visible(){
+    var q = state.q.trim().toLowerCase(), max = parseFloat(state.max);
+    var list = ITEMS.filter(function(it){
+      if(any(state.stores) && !state.stores[it.store]) return false;
+      if(any(state.types) && !state.types[it.type]) return false;
+      if(any(state.purities) && !state.purities[String(it.f)]) return false;
+      if(!wOk(it.w)) return false;
+      if(max>0 && it.pay>max) return false;
+      if(state.below && vsRate(it)>=0) return false;
+      if(state.hasoffer && it.off<=0) return false;
+      if(q){
+        var hay = (it.name+" "+it.store+" "+it.type+" "+PURITY[it.f]+" "+it.offerLabel).toLowerCase();
+        if(hay.indexOf(q)<0) return false;
+      }
+      return true;
+    });
+    var by = {
+      value:function(a,b){return a.perG-b.perG;},
+      plow:function(a,b){return a.pay-b.pay;},
+      phigh:function(a,b){return b.pay-a.pay;},
+      wlow:function(a,b){return a.w-b.w || a.perG-b.perG;},
+      whigh:function(a,b){return b.w-a.w || a.perG-b.perG;},
+      disc:function(a,b){return b.discPct-a.discPct;},
+      "new":function(a,b){return a.newness-b.newness;}
+    }[state.sort];
+    return list.sort(by);
+  }
+
+  function card(it){
+    var v = vsRate(it);
+    return '<article class="card">'+
+      '<div class="card-top"><span class="rank">#'+it.rank+'</span><span class="store">'+it.store+'</span><span class="pur p'+it.f+'">'+it.f+' · '+KARAT[it.f]+'</span></div>'+
+      '<h3>'+it.name+'</h3>'+
+      '<p class="spec">'+TLABEL[it.type]+' · '+PURE[it.f]+' pure gold</p>'+
+      '<div class="price-row"><div><span class="lab">₹ per gram at 24K</span><span class="val">'+inr(it.perG)+'</span></div>'+
+        '<span class="vs '+(v<0?'good':'warn')+'">'+pct(v)+' vs rate</span></div>'+
+      '<dl class="lines">'+
+        '<div><dt>Listed price</dt><dd>'+inr(it.price)+'</dd></div>'+
+        '<div><dt>Seller</dt><dd>'+it.seller+'</dd></div>'+'<div><dt>Stock</dt><dd>'+it.stock+'</dd></div>'+'<div><dt>Best offer</dt><dd>'+it.offerText+'</dd></div>'+
+        (it.offerLabel ? '<div class="offer-note">'+it.offerLabel+'</div>' : '')+
+        '<div class="pay"><dt>You pay</dt><dd>'+inr(it.pay)+'</dd></div>'+
+      '</dl>'+
+      '<div class="card-foot"><span class="checked">Checked '+ago(it.checked)+(it.stale?' · <b>May be outdated</b>':'')+'</span>'+
+        '<a class="btn" '+linkAttrs(it)+'>View on '+it.store+' ↗</a></div>'+
+    '</article>';
+  }
+
+  function table(list){
+    var rows = list.map(function(it){
+      var v = vsRate(it);
+      return '<tr><td class="n">'+it.rank+'</td><td>'+it.name+'</td><td>'+it.store+'</td><td class="n">'+g(it.w)+'</td><td><span class="pur p'+it.f+'">'+it.f+' · '+KARAT[it.f]+'</span></td>'+
+        '<td class="n">'+inr(it.price)+'</td><td>'+it.offerText+(it.offerLabel?'<br><small>'+it.offerLabel+'</small>':'')+'</td>'+
+        '<td class="n"><b>'+inr(it.pay)+'</b></td><td class="n"><b>'+inr(it.perG)+'</b></td>'+
+        '<td class="n"><span class="vs '+(v<0?'good':'warn')+'">'+pct(v)+'</span></td><td class="n">'+ago(it.checked)+'</td>'+
+        '<td><a class="btn" '+linkAttrs(it)+'>View ↗</a></td></tr>';
+    }).join("");
+    return '<div class="table-wrap"><table><thead><tr><th class="n">Rank</th><th>Product</th><th>Store</th><th class="n">Weight</th><th>Purity</th>'+
+      '<th class="n">Price</th><th>Offer</th><th class="n">You pay</th><th class="n">₹/g 24K</th><th class="n">vs rate</th><th class="n">Checked</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  }
+
+  function render(){
+    var rv = parseFloat($("rate").value);
+    $("gstrate").textContent = rv>0 ? inr(rv*1.03) : "";
+    var list = visible();
+    $("count").textContent = "Showing " + list.length + " of " + ITEMS.length + " listings";
+    var best = list.slice().sort(function(a,b){return a.perG-b.perG;})[0];
+    $("best").innerHTML = best ? 'Lowest in this view: <b>' + inr(best.perG) + '</b> per gram at 24K · ' + best.store + ', ' + g(best.w) : "";
+    var out = $("results");
+    if(!list.length){
+      out.innerHTML = '<div class="empty">No listings match these filters.<br><button type="button" class="link" id="reset2">Reset filters</button></div>';
+      return;
+    }
+    out.innerHTML = state.view==="table" ? table(list) : '<div class="grid">'+list.map(card).join("")+'</div>';
+  }
+
+  function resetAll(){
+    state.q=""; state.stores={}; state.types={}; state.purities={}; state.weight=""; state.max=""; state.below=false; state.hasoffer=false; state.sort="value";
+    $("q").value=""; $("weight").value=""; $("max").value=""; $("below").checked=false; $("hasoffer").checked=false; $("sort").value="value";
+    Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(b){ b.setAttribute("aria-pressed","false"); });
+    render();
+  }
+
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if(t.closest && t.closest("a[data-affiliate]")){ e.preventDefault(); return; }
+    var chip = t.closest && t.closest(".chip");
+    if(chip){
+      var k = chip.getAttribute("data-key"), v = chip.getAttribute("data-v");
+      state[k][v] = !state[k][v];
+      chip.setAttribute("aria-pressed", state[k][v] ? "true" : "false");
+      render(); return;
+    }
+    if(t.id==="reset" || t.id==="reset2"){ resetAll(); return; }
+    if(t.id==="vcards" || t.id==="vtable"){
+      state.view = t.id==="vtable" ? "table" : "cards";
+      $("vcards").setAttribute("aria-pressed", state.view==="cards");
+      $("vtable").setAttribute("aria-pressed", state.view==="table");
+      render();
+    }
+  });
+  $("q").addEventListener("input", function(e){ state.q = e.target.value; render(); });
+  $("sort").addEventListener("change", function(e){ state.sort = e.target.value; render(); });
+  $("weight").addEventListener("change", function(e){ state.weight = e.target.value; render(); });
+  $("max").addEventListener("input", function(e){ state.max = e.target.value; render(); });
+  $("below").addEventListener("change", function(e){ state.below = e.target.checked; render(); });
+  $("hasoffer").addEventListener("change", function(e){ state.hasoffer = e.target.checked; render(); });
+  $("rate").addEventListener("input", render);
+  $("gst").addEventListener("change", render);
+
+  render();
+}
+Promise.all([
+  fetch("data/listings.json",{cache:"no-cache"}).then(function(r){ if(!r.ok) throw 0; return r.json(); }),
+  fetch("data/rate.json",{cache:"no-cache"}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
+]).then(function(a){ boot(a[0], a[1]); }).catch(function(){
+  var el = document.getElementById("results");
+  if(el) el.innerHTML = '<div class="empty">Could not load prices right now. Please refresh the page in a minute.</div>';
+});
+</script>
+</body>
+</html>

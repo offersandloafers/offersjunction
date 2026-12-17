@@ -1,0 +1,5 @@
+store,name,type,weight_g,purity,price_inr,url,offer_text,offer_amount_inr,seller,checked_on
+# Rows for Flipkart, Myntra, AJIO and Shopsy go here, one per line. Delete this note line when you add real rows.
+# store = Flipkart, Myntra, AJIO or Shopsy | type = coin, bar, coinpendant, pendant or vedhani | purity = 999, 995 or 916
+# url = your own affiliate link (https://...) | offer: fill only an offer you can see on the store's own page
+# checked_on = the date you checked the price, like 2026-12-16
