@@ -1,8 +1,4 @@
 store,name,type,weight_g,purity,price_inr,url,offer_text,offer_amount_inr,seller,checked_on
-One row per product from Flipkart, Myntra, AJIO or Shopsy. Delete nothing above the header row.
-store = Flipkart, Myntra, AJIO or Shopsy | type = coin, bar, coinpendant, pendant or vedhani | purity = 999, 995 or 916
-url = your own affiliate link (https://...) | offer: fill only an offer you can see on the store's own page
-checked_on = the date you checked the price, like 2026-12-19
 Flipkart,Bangalore Refinery gold bar,bar,2,999,27344,https://fkrt.co/DD5otu,,,Bangalore Refinery,2026-12-19
 Myntra,P N Gadgil Vedhani ring,vedhani,3,995,40029,https://myntr.in/IqfIY8,,,P N Gadgil Jewellers,2026-12-19
 AJIO,Kalyan Jewellers floral gold bar,bar,5,999,69007,https://ajiio.co/vdqAhA,,,Kalyan Jewellers,2026-12-19
