@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T06:59:07+05:30",
+ "generated_at": "2026-12-24T15:54:04+05:30",
  "items": [
   {
    "id": "amazon-B0CZTGRS2S",
@@ -15,7 +15,7 @@
    "availability": "AVAILABLE_DATE",
    "url": "https://www.amazon.in/dp/B0CZTGRS2S?tag=webappgold-21",
    "offer": null,
-   "checked_at": "2026-12-24T06:59:07+05:30"
+   "checked_at": "2026-12-24T15:54:04+05:30"
   },
   {
    "id": "amazon-B0DBM5KPR7",
@@ -31,7 +31,7 @@
    "availability": "AVAILABLE_DATE",
    "url": "https://www.amazon.in/dp/B0DBM5KPR7?tag=webappgold-21",
    "offer": null,
-   "checked_at": "2026-12-24T06:59:07+05:30"
+   "checked_at": "2026-12-24T15:54:04+05:30"
   },
   {
    "id": "amazon-B0CZTDNFXQ",
@@ -47,7 +47,7 @@
    "availability": "AVAILABLE_DATE",
    "url": "https://www.amazon.in/dp/B0CZTDNFXQ?tag=webappgold-21",
    "offer": null,
-   "checked_at": "2026-12-24T06:59:07+05:30"
+   "checked_at": "2026-12-24T15:54:04+05:30"
   },
   {
    "id": "amazon-B0D2JCL9K3",
@@ -57,13 +57,13 @@
    "type": "pendant",
    "weight_g": 1.0,
    "purity": 999,
-   "price": 14007.0,
+   "price": 14194.0,
    "seller": "Muthoot Exim",
    "in_stock": true,
    "availability": "IN_STOCK",
    "url": "https://www.amazon.in/dp/B0D2JCL9K3?tag=webappgold-21",
    "offer": null,
-   "checked_at": "2026-12-24T06:59:07+05:30"
+   "checked_at": "2026-12-24T15:54:04+05:30"
   },
   {
    "id": "amazon-B0D3FCLKW8",
@@ -73,13 +73,13 @@
    "type": "coinpendant",
    "weight_g": 1.5,
    "purity": 999,
-   "price": 20829.0,
+   "price": 21119.0,
    "seller": "Malabar Gold & Diamonds",
    "in_stock": true,
    "availability": "IN_STOCK",
    "url": "https://www.amazon.in/dp/B0D3FCLKW8?tag=webappgold-21",
    "offer": null,
-   "checked_at": "2026-12-24T06:59:07+05:30"
+   "checked_at": "2026-12-24T15:54:04+05:30"
   },
   {
    "id": "amazon-B0D3FCBSJ3",
@@ -89,13 +89,13 @@
    "type": "coinpendant",
    "weight_g": 1.5,
    "purity": 999,
-   "price": 20829.0,
+   "price": 21119.0,
    "seller": "Malabar Gold & Diamonds",
    "in_stock": true,
    "availability": "IN_STOCK",
    "url": "https://www.amazon.in/dp/B0D3FCBSJ3?tag=webappgold-21",
    "offer": null,
-   "checked_at": "2026-12-24T06:59:07+05:30"
+   "checked_at": "2026-12-24T15:54:04+05:30"
   },
   {
    "id": "amazon-B0FH6SB91F",
@@ -105,13 +105,13 @@
    "type": "vedhani",
    "weight_g": 1.5,
    "purity": 995,
-   "price": 20442.0,
+   "price": 20703.0,
    "seller": "PNG Jewellers",
    "in_stock": false,
    "availability": "AVAILABLE_DATE",
    "url": "https://www.amazon.in/dp/B0FH6SB91F?tag=webappgold-21",
    "offer": null,
-   "checked_at": "2026-12-24T06:59:07+05:30"
+   "checked_at": "2026-12-24T15:54:04+05:30"
   },
   {
    "id": "amazon-B09H7FJWYN",
@@ -121,13 +121,13 @@
    "type": "coinpendant",
    "weight_g": 2.0,
    "purity": 999,
-   "price": 27669.0,
+   "price": 28049.0,
    "seller": "Malabar Gold & Diamonds",
    "in_stock": true,
    "availability": "IN_STOCK",
    "url": "https://www.amazon.in/dp/B09H7FJWYN?tag=webappgold-21",
    "offer": null,
-   "checked_at": "2026-12-24T06:59:07+05:30"
+   "checked_at": "2026-12-24T15:54:04+05:30"
   },
   {
    "id": "amazon-B0D2J9GX3J",
@@ -137,13 +137,13 @@
    "type": "pendant",
    "weight_g": 2.0,
    "purity": 999,
-   "price": 27552.0,
+   "price": 27927.0,
    "seller": "Muthoot Exim",
    "in_stock": true,
    "availability": "IN_STOCK",
    "url": "https://www.amazon.in/dp/B0D2J9GX3J?tag=webappgold-21",
    "offer": null,
-   "checked_at": "2026-12-24T06:59:07+05:30"
+   "checked_at": "2026-12-24T15:54:04+05:30"
   },
   {
    "id": "amazon-B084LFLYCT",
@@ -159,7 +159,7 @@
    "availability": "IN_STOCK",
    "url": "https://www.amazon.in/dp/B084LFLYCT?tag=webappgold-21",
    "offer": null,
-   "checked_at": "2026-12-24T06:59:07+05:30"
+   "checked_at": "2026-12-24T15:54:04+05:30"
   },
   {
    "id": "flipkart-2",
